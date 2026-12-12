@@ -1,0 +1,273 @@
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+
+public class StudentInformationSystem {
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new StudentInformationSystem().createAndShowGUI());
+    }
+
+    private void createAndShowGUI() {
+        JFrame frame = new JFrame("Student Information System - Java Swing");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(820, 620);
+        frame.setLayout(new BorderLayout(8, 8));
+
+        // =========================
+        // FORM CONTROLS
+        // =========================
+        JTextField idField = new JTextField(15);
+        JTextField nameField = new JTextField(15);
+        JPasswordField passwordField = new JPasswordField(15);
+
+        JComboBox<String> courseBox = new JComboBox<>(new String[]{
+                "BSIT", "BSCS", "BSIS", "BSECE"
+        });
+
+        JRadioButton male = new JRadioButton("Male");
+        JRadioButton female = new JRadioButton("Female");
+        ButtonGroup genderGroup = new ButtonGroup();
+        genderGroup.add(male);
+        genderGroup.add(female);
+
+        JCheckBox java = new JCheckBox("Java");
+        JCheckBox python = new JCheckBox("Python");
+        JCheckBox html = new JCheckBox("HTML");
+
+        JSpinner yearSpinner = new JSpinner(new SpinnerNumberModel(1, 1, 5, 1));
+        JSpinner ageSpinner = new JSpinner(new SpinnerNumberModel(18, 15, 99, 1));
+        JSlider gradeSlider = new JSlider(0, 100, 50);
+        gradeSlider.setMajorTickSpacing(25);
+        gradeSlider.setPaintTicks(true);
+        gradeSlider.setPaintLabels(true);
+
+        JPanel formPanel = new JPanel(new GridLayout(0, 2, 8, 6));
+        formPanel.setBorder(BorderFactory.createTitledBorder("Student Details"));
+        formPanel.add(new JLabel("Student ID:"));
+        formPanel.add(idField);
+        formPanel.add(new JLabel("Full Name:"));
+        formPanel.add(nameField);
+        formPanel.add(new JLabel("Portal Password:"));
+        formPanel.add(passwordField);
+        formPanel.add(new JLabel("Course:"));
+        formPanel.add(courseBox);
+        formPanel.add(new JLabel("Gender:"));
+
+        JPanel genderPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
+        genderPanel.add(male);
+        genderPanel.add(female);
+        formPanel.add(genderPanel);
+
+        formPanel.add(new JLabel("Languages:"));
+        JPanel langPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
+        langPanel.add(java);
+        langPanel.add(python);
+        langPanel.add(html);
+        formPanel.add(langPanel);
+
+        formPanel.add(new JLabel("Year Level:"));
+        formPanel.add(yearSpinner);
+        formPanel.add(new JLabel("Age:"));
+        formPanel.add(ageSpinner);
+        formPanel.add(new JLabel("Target Grade:"));
+        formPanel.add(gradeSlider);
+
+        JTextArea remarksArea = new JTextArea(3, 20);
+        JScrollPane remarksScroll = new JScrollPane(remarksArea);
+        remarksScroll.setBorder(BorderFactory.createTitledBorder("Remarks"));
+
+        JList<String> subjectList = new JList<>(new String[]{
+                "Data Structures & Algorithms",
+                "Object-Oriented Programming",
+                "Database Management Systems",
+                "Web Systems & Technologies"
+        });
+        JScrollPane listScroll = new JScrollPane(subjectList);
+        listScroll.setPreferredSize(new Dimension(200, 80));
+        listScroll.setBorder(BorderFactory.createTitledBorder("Elective Subjects"));
+
+        // =========================
+        // TABLE MODEL & RECORDS TAB
+        // =========================
+        DefaultTableModel model = new DefaultTableModel(
+                new String[]{"ID", "Name", "Course", "Gender", "Age", "Year", "Grade"}, 0
+        );
+        JTable table = new JTable(model);
+        JScrollPane tableScroll = new JScrollPane(table);
+
+        // =========================
+        // PROGRESS BAR
+        // =========================
+        JProgressBar progressBar = new JProgressBar(0, 100);
+        progressBar.setValue(0);
+        progressBar.setStringPainted(true);
+
+        // =========================
+        // TAB COMPONENTS
+        // =========================
+        JTabbedPane tabbedPane = new JTabbedPane();
+        JPanel studentTab = new JPanel(new BorderLayout(10, 10));
+        JPanel leftPanel = new JPanel(new BorderLayout(5, 5));
+        leftPanel.add(formPanel, BorderLayout.NORTH);
+        leftPanel.add(remarksScroll, BorderLayout.CENTER);
+        leftPanel.add(listScroll, BorderLayout.SOUTH);
+        studentTab.add(leftPanel, BorderLayout.CENTER);
+
+        JPanel recordsTab = new JPanel(new BorderLayout());
+        recordsTab.add(tableScroll, BorderLayout.CENTER);
+
+        JPanel aboutTab = new JPanel();
+        aboutTab.add(new JLabel("Student Information System - Java Swing"));
+
+        tabbedPane.addTab("Student Form", studentTab);
+        tabbedPane.addTab("Student Records", recordsTab);
+        tabbedPane.addTab("About", aboutTab);
+
+        // =========================
+        // TOOLBAR & ACTION BUTTONS
+        // =========================
+        JToolBar toolBar = new JToolBar();
+        toolBar.setFloatable(false);
+
+        JButton addButton = new JButton("Add Student");
+        JButton clearButton = new JButton("Clear Form");
+        JButton deleteButton = new JButton("Delete Selected");
+        JToggleButton toggleButton = new JToggleButton("Enable Form", true);
+        JButton exitButton = new JButton("Exit");
+
+        toolBar.add(addButton);
+        toolBar.add(clearButton);
+        toolBar.add(deleteButton);
+        toolBar.addSeparator();
+        toolBar.add(toggleButton);
+
+        // =========================
+        // MENU BAR
+        // =========================
+        JMenuBar menuBar = new JMenuBar();
+        JMenu fileMenu = new JMenu("File");
+        JMenu viewMenu = new JMenu("View");
+        JMenu helpMenu = new JMenu("Help");
+
+        JMenuItem newItem = new JMenuItem("New / Clear");
+        JMenuItem exitItem = new JMenuItem("Exit");
+        JMenuItem darkMode = new JMenuItem("Dark Mode");
+        JMenuItem aboutItem = new JMenuItem("About");
+
+        fileMenu.add(newItem);
+        fileMenu.addSeparator();
+        fileMenu.add(exitItem);
+        viewMenu.add(darkMode);
+        helpMenu.add(aboutItem);
+
+        menuBar.add(fileMenu);
+        menuBar.add(viewMenu);
+        menuBar.add(helpMenu);
+        frame.setJMenuBar(menuBar);
+
+        // =========================
+        // BOTTOM PANEL
+        // =========================
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+        bottomPanel.add(toolBar, BorderLayout.NORTH);
+        bottomPanel.add(progressBar, BorderLayout.CENTER);
+        bottomPanel.add(exitButton, BorderLayout.EAST);
+
+        frame.add(tabbedPane, BorderLayout.CENTER);
+        frame.add(bottomPanel, BorderLayout.SOUTH);
+
+        // =========================
+        // BUTTON ACTIONS
+        // =========================
+        addButton.addActionListener(e -> {
+            String name = nameField.getText();
+            String id = idField.getText();
+            String course = (String) courseBox.getSelectedItem();
+            String gender = male.isSelected() ? "Male" :
+                    female.isSelected() ? "Female" : "Not selected";
+            int age = (Integer) ageSpinner.getValue();
+            int year = (Integer) yearSpinner.getValue();
+            int grade = gradeSlider.getValue();
+
+            if (name.trim().isEmpty() || id.trim().isEmpty()) {
+                JOptionPane.showMessageDialog(
+                        frame,
+                        "Please enter Student Name and ID!"
+                );
+                return;
+            }
+
+            model.addRow(new Object[]{
+                    id, name, course, gender, age, year, grade
+            });
+            progressBar.setValue(100);
+
+            JOptionPane.showMessageDialog(
+                    frame,
+                    "Student successfully added!"
+            );
+        });
+
+        clearButton.addActionListener(e -> {
+            nameField.setText("");
+            idField.setText("");
+            passwordField.setText("");
+            remarksArea.setText("");
+            courseBox.setSelectedIndex(0);
+            genderGroup.clearSelection();
+            java.setSelected(false);
+            python.setSelected(false);
+            html.setSelected(false);
+            subjectList.clearSelection();
+            yearSpinner.setValue(1);
+            ageSpinner.setValue(18);
+            gradeSlider.setValue(50);
+            progressBar.setValue(0);
+        });
+
+        deleteButton.addActionListener(e -> {
+            int selectedRow = table.getSelectedRow();
+            if (selectedRow >= 0) {
+                model.removeRow(
+                        table.convertRowIndexToModel(selectedRow)
+                );
+            } else {
+                JOptionPane.showMessageDialog(
+                        frame,
+                        "Please select a student to delete."
+                );
+            }
+        });
+
+        exitButton.addActionListener(e -> frame.dispose());
+
+        toggleButton.addActionListener(e -> {
+            boolean enabled = toggleButton.isSelected();
+            nameField.setEnabled(enabled);
+            idField.setEnabled(enabled);
+            courseBox.setEnabled(enabled);
+        });
+
+        // =========================
+        // MENU ACTIONS
+        // =========================
+        exitItem.addActionListener(e -> frame.dispose());
+        newItem.addActionListener(e -> clearButton.doClick());
+        aboutItem.addActionListener(e -> {
+            JOptionPane.showMessageDialog(
+                    frame,
+                    "Student Information System\nCreated using Java Swing"
+            );
+        });
+        darkMode.addActionListener(e -> {
+            JOptionPane.showMessageDialog(
+                    frame,
+                    "Dark Mode selected!"
+            );
+        });
+
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+    }
+}
